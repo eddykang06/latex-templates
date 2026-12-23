@@ -54,9 +54,14 @@
   % \begin{axioms}{A}{Axioms for addition} \item ... \end{axioms}
   % -> heading "(A) Axioms for addition", items (A1), (A2), ...; \ref gives (A1).
   \RequirePackage{enumitem}  % not in beamer: it breaks beamer's lists
+  % Labels start where an itemize bullet would; item text follows the label.
+  \newlength{\eddy@bulletindent}
   \newenvironment{axioms}[2]
     {\par\textbf{(#1) #2}%
-     \begin{enumerate}[label=(#1\arabic*), leftmargin=*, beginpenalty=10000]}
+     \settowidth{\eddy@bulletindent}{\labelitemi}%
+     \setlength{\eddy@bulletindent}{\dimexpr\leftmargini-\labelsep-\eddy@bulletindent}%
+     \begin{enumerate}[label=(#1\arabic*), labelindent=\eddy@bulletindent,
+                       leftmargin=*, beginpenalty=10000]}
     {\end{enumerate}}
 }
 
