@@ -8,6 +8,13 @@
 \DeclareOption{paper}{\@eddypapertrue}
 \ProcessOptions\relax
 
+% Map glyphs to Unicode so text copies and parses correctly (ligatures,
+% symbols). pdfTeX only; no effect on the rendering.
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
 % ---- packages ----
 \RequirePackage{microtype}
 \RequirePackage{amsmath, mathtools, amssymb, amsthm, bm, dsfont}
