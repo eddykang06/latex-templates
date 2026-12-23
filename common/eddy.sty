@@ -10,7 +10,7 @@
 
 % ---- packages ----
 \RequirePackage{microtype}
-\RequirePackage{amsmath, amssymb, amsthm, bm, dsfont}
+\RequirePackage{amsmath, mathtools, amssymb, amsthm, bm, dsfont}
 \RequirePackage{graphicx, xcolor, booktabs, multirow, tabularx, multicol}
 \RequirePackage{tcolorbox}
 \RequirePackage{hyperref}   % late: only algorithm and cleveref go after it
@@ -47,15 +47,34 @@
 \newcommand{\1}{\mathds{1}}
 \newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \newcommand{\back}{^{\leftarrow}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\T}{\top}  % transpose: A^\T
 
-% ---- operators and distributions (upright, even inside theorems) ----
+% ---- delimiters: \abs{x}; \abs*{x} grows to fit its contents ----
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+
+% ---- operators (upright, even inside theorems) ----
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cov}{Cov}
 \DeclareMathOperator{\Corr}{Corr}
 \DeclareMathOperator{\Exp}{E}
 \DeclareMathOperator{\law}{law}
 \DeclareMathOperator{\kl}{KL}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Wass}{W}
 \DeclareMathOperator{\relu}{ReLU}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator*{\argmin}{arg\,min}  % * puts subscripts below in display
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\arginf}{arg\,inf}
+\DeclareMathOperator*{\argsup}{arg\,sup}
+
+% ---- distributions ----
 \DeclareMathOperator{\Bern}{Bern}
 \DeclareMathOperator{\Bin}{Bin}
 \DeclareMathOperator{\Geom}{Geom}
@@ -67,6 +86,8 @@
 \DeclareMathOperator{\Mult}{Mult}
 \DeclareMathOperator{\Gam}{Gamma}
 \DeclareMathOperator{\Beta}{Beta}
+\DeclareMathOperator{\Dir}{Dir}
+\DeclareMathOperator{\Cat}{Cat}
 
 % ---- annotated relations and arrows ----
 \newcommand{\eqby}[1]{\overset{\textnormal{(#1)}}{=}}
