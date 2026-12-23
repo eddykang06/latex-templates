@@ -3,4 +3,50 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{eddy}
 
-% TODO: packages, theorem environments, macros.
+% TODO: more packages, theorem environments.
+
+% ---- packages the macros below need ----
+\RequirePackage{amsmath}   % \text, \operatorname, \overset
+\RequirePackage{amssymb}   % \mathbb
+\RequirePackage{dsfont}    % \mathds (indicator \1)
+
+% ---- distributions ----
+\newcommand{\Bern}{\textnormal{Bern}}
+\newcommand{\Bin}{\textnormal{Bin}}
+\newcommand{\HGeom}{\textnormal{HGeom}}
+\newcommand{\Geom}{\textnormal{Geom}}
+\newcommand{\NBin}{\textnormal{NBin}}
+\newcommand{\Pois}{\textnormal{Pois}}
+\newcommand{\Unif}{\textnormal{Unif}}
+\newcommand{\Expo}{\textnormal{Expo}}
+\newcommand{\Mult}{\textnormal{Mult}}
+\newcommand{\Gam}{\text{Gamma}}
+\newcommand{\Beta}{\text{Beta}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\R}{\mathbb{R}}
+
+% ---- probability ----
+\newcommand{\Var}{\textnormal{Var}}
+\newcommand{\Exp}{\textnormal{E}}
+\newcommand{\Cov}{\textnormal{Cov}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\back}{^{\leftarrow}}
+\newcommand{\law}{\operatorname{law}}
+\newcommand{\kl}{\operatorname{KL}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\1}{\mathds{1}}
+\newcommand{\iid}{\overset{\text{i.i.d.}}{\sim}}
+\newcommand{\ind}{\overset{\text{ind}}{\sim}}
+\newcommand{\as}{\overset{\text{a.s.}}{\rightarrow}}
+\newcommand{\toP}{\xrightarrow{P}}
+\newcommand{\toD}{\xrightarrow{D}}
+
+% ---- machine learning ----
+\newcommand{\relu}{\textnormal{ReLU}}
+
+% ---- annotated relations: a \eqby{1} b puts (1) over the = ----
+\newcommand{\eqby}[1]{\overset{\text{(#1)}}{=}}
+\newcommand{\leqby}[1]{\overset{\text{(#1)}}{\leq}}
+\newcommand{\geqby}[1]{\overset{\text{(#1)}}{\geq}}
