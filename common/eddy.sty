@@ -3,12 +3,55 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{eddy}
 
-% TODO: more packages, theorem environments.
+% ---- fonts ----
+\RequirePackage{mathpazo}  % Palatino for text and math
 
-% ---- packages the macros below need ----
-\RequirePackage{amsmath}   % \text, \operatorname, \overset
+% ---- math ----
+\RequirePackage{amsmath}   % \text, \operatorname, \overset, \xrightarrow
 \RequirePackage{amssymb}   % \mathbb
+\RequirePackage{amsthm}
 \RequirePackage{dsfont}    % \mathds (indicator \1)
+\RequirePackage{bm}
+
+% ---- figures, tables, boxes ----
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}  % professional-looking tables
+\RequirePackage{multirow}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{multicol}
+\RequirePackage[most]{tcolorbox}  % [most] includes the breakable library
+
+% ---- links (hyperref goes late), then algorithms ----
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=false, allcolors=blue}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+
+% ---- theorem environments: one shared counter, reset each subsection ----
+% Beamer already defines theorem, lemma, corollary, definition and example,
+% so there only the missing ones are added.
+\@ifclassloaded{beamer}{%
+  \newtheorem{proposition}[theorem]{Proposition}
+  \theoremstyle{definition}
+  \newtheorem{remark}[theorem]{Remark}
+  \newtheorem{note}[theorem]{Note}
+}{%
+  \newtheorem{theorem}{Theorem}[subsection]
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{example}[theorem]{Example}
+  \newtheorem{remark}[theorem]{Remark}
+  \newtheorem{note}[theorem]{Note}
+}
+\theoremstyle{plain}
+
+% ---- text shortcuts ----
+\newcommand{\noin}{\noindent}
 
 % ---- distributions ----
 \newcommand{\Bern}{\textnormal{Bern}}
