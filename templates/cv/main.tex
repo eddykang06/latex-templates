@@ -1,0 +1,41 @@
+% cv template: full academic record, any length
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{mathpazo}
+\usepackage{eddy}
+\setlength{\parindent}{0pt}
+\setlist{nosep}  % tight bullets
+
+% \heading{Education}: small-caps heading over a rule
+\newcommand{\heading}[1]{%
+  \par\bigskip{\large\scshape #1}\par\nopagebreak\kern2pt\hrule\nopagebreak\smallskip}
+% \entry{organization}{dates}{role}{location}
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Eddy Kang}\\[3pt]
+  EMAIL \quad \href{https://WEBSITE}{WEBSITE}
+\end{center}
+
+\heading{Education}
+\entry{UNIVERSITY}{DATES}{DEGREE}{LOCATION}
+
+\heading{Research Experience}
+\entry{LAB OR GROUP}{DATES}{ROLE, ADVISOR}{LOCATION}
+\begin{itemize}
+  \item
+\end{itemize}
+
+\heading{Publications}
+
+\heading{Talks}
+
+\heading{Teaching}
+
+\heading{Awards}
+
+\heading{Skills}
+
+\end{document}

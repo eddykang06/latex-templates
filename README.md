@@ -8,7 +8,7 @@ Shared preamble in `common/eddy.sty`.
 python new.py <template> <name> [dir]
 ```
 
-- `<template>`: `notes`, `research`, `problem-set` or `beamer`
+- `<template>`: `notes`, `research`, `problem-set`, `beamer`, `resume` or `cv`
 - `<name>`: your new project's folder name
 - `[dir]`: where to create it (optional; default: current folder)
 

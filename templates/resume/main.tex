@@ -1,0 +1,36 @@
+% resume template: one page
+\documentclass[11pt]{article}
+\usepackage[letterpaper, margin=0.6in]{geometry}
+\usepackage{mathpazo}
+\usepackage{eddy}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist{nosep}  % tight bullets
+
+% \heading{Education}: small-caps heading over a rule
+\newcommand{\heading}[1]{%
+  \par\medskip{\large\scshape #1}\par\nopagebreak\kern2pt\hrule\nopagebreak\smallskip}
+% \entry{organization}{dates}{role}{location}
+\newcommand{\entry}[4]{%
+  \textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Eddy Kang}\\[3pt]
+  EMAIL \quad PHONE \quad \href{https://WEBSITE}{WEBSITE}
+\end{center}
+
+\heading{Education}
+\entry{UNIVERSITY}{DATES}{DEGREE}{LOCATION}
+
+\heading{Experience}
+\entry{ORGANIZATION}{DATES}{ROLE}{LOCATION}
+\begin{itemize}
+  \item
+\end{itemize}
+
+\heading{Projects}
+
+\heading{Skills}
+
+\end{document}
