@@ -1,36 +1,55 @@
-% resume template: one page
-\documentclass[11pt]{article}
-\usepackage[letterpaper, margin=0.6in]{geometry}
-\usepackage{mathpazo}
-\usepackage{eddy}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlist{nosep}  % tight bullets
+% resume template: one page; layout and spacing live in resume.cls
+%
+%   \begin{rSection}{Title} ... \end{rSection}       a section
+%   \entry{organization}{dates}{role}{location}      an education or job entry
+%   \project{title}{tools}{repository url}           a project ({} for no link)
+%   \skill{label}{items}                             a skills line
+%   \honor{name}{description}{year}                  an honors line
+%   \begin{itemize} \item ... \end{itemize}          bullets under an entry
+%
+% Leave out any contact field below to drop it from the header.
+\documentclass{resume}
+\usepackage[letterpaper, margin=0.5in]{geometry}
 
-% \heading{Education}: small-caps heading over a rule
-\newcommand{\heading}[1]{%
-  \par\medskip{\large\scshape #1}\par\nopagebreak\kern2pt\hrule\nopagebreak\smallskip}
-% \entry{organization}{dates}{role}{location}
-\newcommand{\entry}[4]{%
-  \textbf{#1} \hfill #2\\ \textit{#3} \hfill \textit{#4}\par}
+\name{Eddy Kang}
+\phone{PHONE}
+\email{EMAIL}
+\linkedin{USERNAME}
+\github{USERNAME}
+\location{CITY, ST}
 
 \begin{document}
-\begin{center}
-  {\LARGE\bfseries Eddy Kang}\\[3pt]
-  EMAIL \quad PHONE \quad \href{https://WEBSITE}{WEBSITE}
-\end{center}
 
-\heading{Education}
-\entry{UNIVERSITY}{DATES}{DEGREE}{LOCATION}
-
-\heading{Experience}
-\entry{ORGANIZATION}{DATES}{ROLE}{LOCATION}
+\begin{rSection}{Education}
+\entry{UNIVERSITY}{Expected MON YYYY}{DEGREE}{CITY, ST}
 \begin{itemize}
-  \item
+  \item GPA X.XX/4.00
+  \item \textbf{Relevant Coursework:} COURSE, COURSE, COURSE
 \end{itemize}
+\end{rSection}
 
-\heading{Projects}
+\begin{rSection}{Technical Skills}
+\skill{Languages}{LANGUAGES}
+\skill{Frameworks \& Libraries}{FRAMEWORKS}
+\skill{Tools}{TOOLS}
+\end{rSection}
 
-\heading{Skills}
+\begin{rSection}{Experience}
+\entry{ORGANIZATION}{MON YYYY -- MON YYYY}{ROLE}{CITY, ST}
+\begin{itemize}
+  \item ACCOMPLISHMENT
+\end{itemize}
+\end{rSection}
+
+\begin{rSection}{Projects}
+\project{PROJECT}{TOOLS}{https://github.com/USERNAME/REPO}
+\begin{itemize}
+  \item ACCOMPLISHMENT
+\end{itemize}
+\end{rSection}
+
+\begin{rSection}{Honors}
+\honor{AWARD}{DESCRIPTION.}{YYYY}
+\end{rSection}
 
 \end{document}
