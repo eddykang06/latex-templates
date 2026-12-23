@@ -2,6 +2,7 @@
 *.aux
 *.bbl
 *.blg
+*.brf
 *.fdb_latexmk
 *.fls
 *.log
@@ -13,6 +14,5 @@
 *.vrb
 *.pdf
 
-# projects made by new / new.ps1 inside the repo
+# Overleaf zips made by new.py
 *.zip
-/out/

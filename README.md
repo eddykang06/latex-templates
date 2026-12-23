@@ -2,12 +2,10 @@
 
 Templates: `notes`, `research`, `problem-set`, `beamer`. Shared preamble in `common/eddy.sty`.
 
-```powershell
-.\new.ps1 notes cs2281-notes -Dir C:\Users\eddyk\projects\classes
-```
+`new.py`: copies a template into a new folder and zips it for Overleaf.
 
 ```sh
-./new notes cs2281-notes ~/projects/classes
+python new.py notes my-notes path/to/dir
 ```
 
-Upload the resulting zip to Overleaf (New Project > Upload Project).
+Upload the zip to Overleaf (New Project > Upload Project).

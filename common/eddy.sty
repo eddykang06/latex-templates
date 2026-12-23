@@ -1,95 +1,82 @@
-% eddy.sty: shared preamble for every template in latex-templates.
-% Templates load it with \usepackage{eddy}.
+% eddy.sty: shared preamble, loaded by every template with \usepackage{eddy}.
+% Fonts are chosen by each template, before this file.
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{eddy}
 
-% ---- fonts ----
-\RequirePackage{mathpazo}  % Palatino for text and math
+% Option paper: theorems numbered per section, equations (1), (2), ...
+\newif\if@eddypaper
+\DeclareOption{paper}{\@eddypapertrue}
+\ProcessOptions\relax
 
-% ---- math ----
-\RequirePackage{amsmath}   % \text, \operatorname, \overset, \xrightarrow
-\RequirePackage{amssymb}   % \mathbb
-\RequirePackage{amsthm}
-\RequirePackage{dsfont}    % \mathds (indicator \1)
-\RequirePackage{bm}
+% ---- packages ----
+\RequirePackage{microtype}
+\RequirePackage{amsmath, amssymb, amsthm, bm, dsfont}
+\RequirePackage{graphicx, xcolor, booktabs, multirow, tabularx, multicol}
+\RequirePackage{tcolorbox}
+\RequirePackage{hyperref}   % late: only algorithm and cleveref go after it
+\hypersetup{hidelinks, hypertexnames=false}  % unique link targets
+\RequirePackage{algorithm, algpseudocode}
 
-% ---- figures, tables, boxes ----
-\RequirePackage{graphicx}
-\RequirePackage{xcolor}
-\RequirePackage{booktabs}  % professional-looking tables
-\RequirePackage{multirow}
-\RequirePackage{array}
-\RequirePackage{tabularx}
-\RequirePackage{multicol}
-\RequirePackage[most]{tcolorbox}  % [most] includes the breakable library
-
-% ---- links (hyperref goes late), then algorithms ----
-\RequirePackage{hyperref}
-\hypersetup{colorlinks=false, allcolors=blue}
-\RequirePackage{algorithm}
-\RequirePackage{algpseudocode}
-
-% ---- theorem environments: one shared counter, reset each subsection ----
+% ---- theorems and equations: one counter each, reset every subsection ----
 % Beamer already defines theorem, lemma, corollary, definition and example,
-% so there only the missing ones are added.
+% uses \note for speaker notes, and breaks with cleveref.
 \@ifclassloaded{beamer}{%
   \newtheorem{proposition}[theorem]{Proposition}
   \theoremstyle{definition}
   \newtheorem{remark}[theorem]{Remark}
-  \newtheorem{note}[theorem]{Note}
+  \theoremstyle{plain}
 }{%
-  \newtheorem{theorem}{Theorem}[subsection]
-  \newtheorem{lemma}[theorem]{Lemma}
-  \newtheorem{corollary}[theorem]{Corollary}
-  \newtheorem{proposition}[theorem]{Proposition}
-  \theoremstyle{definition}
-  \newtheorem{definition}[theorem]{Definition}
-  \newtheorem{example}[theorem]{Example}
-  \newtheorem{remark}[theorem]{Remark}
-  \newtheorem{note}[theorem]{Note}
+  \RequirePackage{thmtools}
+  \RequirePackage[capitalise, noabbrev]{cleveref}  % \cref{thm:x} -> "Theorem 2.1.1"
+  \if@eddypaper
+    \declaretheorem[numberwithin=section]{theorem}
+  \else
+    \declaretheorem[numberwithin=subsection]{theorem}
+    \numberwithin{equation}{subsection}
+  \fi
+  \declaretheorem[sibling=theorem]{lemma, corollary, proposition}
+  \declaretheorem[sibling=theorem, style=definition]{definition, example, remark, note, assumption}
 }
-\theoremstyle{plain}
 
-% ---- text shortcuts ----
-\newcommand{\noin}{\noindent}
-
-% ---- distributions ----
-\newcommand{\Bern}{\textnormal{Bern}}
-\newcommand{\Bin}{\textnormal{Bin}}
-\newcommand{\HGeom}{\textnormal{HGeom}}
-\newcommand{\Geom}{\textnormal{Geom}}
-\newcommand{\NBin}{\textnormal{NBin}}
-\newcommand{\Pois}{\textnormal{Pois}}
-\newcommand{\Unif}{\textnormal{Unif}}
-\newcommand{\Expo}{\textnormal{Expo}}
-\newcommand{\Mult}{\textnormal{Mult}}
-\newcommand{\Gam}{\text{Gamma}}
-\newcommand{\Beta}{\text{Beta}}
-\newcommand{\N}{\mathcal{N}}
+% ---- sets and symbols ----
 \newcommand{\R}{\mathbb{R}}
-
-% ---- probability ----
-\newcommand{\Var}{\textnormal{Var}}
-\newcommand{\Exp}{\textnormal{E}}
-\newcommand{\Cov}{\textnormal{Cov}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\F}{\mathcal{F}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
-\newcommand{\back}{^{\leftarrow}}
-\newcommand{\law}{\operatorname{law}}
-\newcommand{\kl}{\operatorname{KL}}
-\newcommand{\F}{\mathcal{F}}
-\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
 \newcommand{\1}{\mathds{1}}
-\newcommand{\iid}{\overset{\text{i.i.d.}}{\sim}}
-\newcommand{\ind}{\overset{\text{ind}}{\sim}}
-\newcommand{\as}{\overset{\text{a.s.}}{\rightarrow}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\back}{^{\leftarrow}}
+
+% ---- operators and distributions (upright, even inside theorems) ----
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Cor}{Cor}
+\DeclareMathOperator{\Exp}{E}
+\DeclareMathOperator{\law}{law}
+\DeclareMathOperator{\kl}{KL}
+\DeclareMathOperator{\relu}{ReLU}
+\DeclareMathOperator{\Bern}{Bern}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Geom}{Geom}
+\DeclareMathOperator{\HGeom}{HGeom}
+\DeclareMathOperator{\NBin}{NBin}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Unif}{Unif}
+\DeclareMathOperator{\Expo}{Expo}
+\DeclareMathOperator{\Mult}{Mult}
+\DeclareMathOperator{\Gam}{Gamma}
+\DeclareMathOperator{\Beta}{Beta}
+
+% ---- annotated relations and arrows ----
+\newcommand{\eqby}[1]{\overset{\textnormal{(#1)}}{=}}
+\newcommand{\leqby}[1]{\overset{\textnormal{(#1)}}{\leq}}
+\newcommand{\geqby}[1]{\overset{\textnormal{(#1)}}{\geq}}
+\newcommand{\iid}{\overset{\textnormal{i.i.d.}}{\sim}}
+\newcommand{\ind}{\overset{\textnormal{ind}}{\sim}}
+\newcommand{\as}{\overset{\textnormal{a.s.}}{\rightarrow}}
 \newcommand{\toP}{\xrightarrow{P}}
 \newcommand{\toD}{\xrightarrow{D}}
 
-% ---- machine learning ----
-\newcommand{\relu}{\textnormal{ReLU}}
-
-% ---- annotated relations: a \eqby{1} b puts (1) over the = ----
-\newcommand{\eqby}[1]{\overset{\text{(#1)}}{=}}
-\newcommand{\leqby}[1]{\overset{\text{(#1)}}{\leq}}
-\newcommand{\geqby}[1]{\overset{\text{(#1)}}{\geq}}
+% ---- text ----
+\newcommand{\noin}{\noindent}

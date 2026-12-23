@@ -1,0 +1,130 @@
+% writeup.sty: single-column research writeup (Times, 5.5 x 9 in text block).
+% Layout adapted from a conference style by Roman Garnett and contributors.
+% Loads eddy.sty, so main.tex needs only \usepackage{writeup}.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{writeup}
+
+% ---- fonts and page ----
+\RequirePackage{amsmath, mathtools, amssymb, amsthm}  % newtxmath must come after these
+\RequirePackage{newtxtext, newtxmath}
+\RequirePackage[letterpaper, textwidth=5.5in, textheight=9in, top=1in,
+  headheight=12pt, headsep=25pt, footskip=30pt]{geometry}
+\widowpenalty=10000
+\clubpenalty=10000
+\flushbottom
+\sloppy
+\setlength{\parindent}{\z@}
+\setlength{\parskip}{5.5\p@}
+
+% ---- font sizes with tighter leading ----
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xpt\@xipt
+  \abovedisplayskip      7\p@ \@plus 2\p@ \@minus 5\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@}
+\normalsize
+\renewcommand{\small}{%
+  \@setfontsize\small\@ixpt\@xpt
+  \abovedisplayskip      6\p@ \@plus 1.5\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@ \@plus 2\p@
+  \belowdisplayskip      \abovedisplayskip
+  \belowdisplayshortskip 3\p@ \@plus 2\p@ \@minus 2\p@}
+\renewcommand{\footnotesize}{\@setfontsize\footnotesize\@ixpt\@xpt}
+\renewcommand{\scriptsize}{\@setfontsize\scriptsize\@viipt\@viiipt}
+\renewcommand{\tiny}{\@setfontsize\tiny\@vipt\@viipt}
+\renewcommand{\large}{\@setfontsize\large\@xiipt{14}}
+\renewcommand{\Large}{\@setfontsize\Large\@xivpt{16}}
+\renewcommand{\LARGE}{\@setfontsize\LARGE\@xviipt{20}}
+\renewcommand{\huge}{\@setfontsize\huge\@xxpt{23}}
+\renewcommand{\Huge}{\@setfontsize\Huge\@xxvpt{28}}
+
+% ---- headings ----
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.0ex \@plus -0.5ex \@minus -0.2ex}{1.5ex \@plus 0.3ex \@minus 0.2ex}%
+  {\large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}%
+  {\normalsize\bfseries\raggedright}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-1.5ex \@plus -0.5ex \@minus -0.2ex}{0.5ex \@plus 0.2ex}%
+  {\normalsize\bfseries\raggedright}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {1.5ex \@plus 0.5ex \@minus 0.2ex}{-1em}%
+  {\normalsize\bfseries}}
+
+% ---- lists ----
+\setlength{\topsep}{4\p@ \@plus 1\p@ \@minus 2\p@}
+\setlength{\partopsep}{1\p@ \@plus 0.5\p@ \@minus 0.5\p@}
+\setlength{\itemsep}{2\p@ \@plus 1\p@ \@minus 0.5\p@}
+\setlength{\parsep}{2\p@ \@plus 1\p@ \@minus 0.5\p@}
+\setlength{\leftmargini}{3pc}
+\setlength{\leftmarginii}{2em}
+\setlength{\leftmarginiii}{1.5em}
+\def\@listi{\leftmargin\leftmargini}
+\def\@listii{\leftmargin\leftmarginii
+  \labelwidth\leftmarginii \advance\labelwidth-\labelsep
+  \topsep 2\p@ \@plus 1\p@ \@minus 0.5\p@
+  \parsep 1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+  \itemsep\parsep}
+\def\@listiii{\leftmargin\leftmarginiii
+  \labelwidth\leftmarginiii \advance\labelwidth-\labelsep
+  \topsep 1\p@ \@plus 0.5\p@ \@minus 0.5\p@
+  \parsep\z@
+  \partopsep 0.5\p@ \@plus 0\p@ \@minus 0.5\p@
+  \itemsep\topsep}
+
+% ---- footnotes ----
+\setlength{\footnotesep}{6.65\p@}
+\setlength{\skip\footins}{9\p@ \@plus 4\p@ \@minus 2\p@}
+\renewcommand{\footnoterule}{\kern-3\p@ \hrule width 12pc \kern 2.6\p@}
+
+% ---- figures, tables, captions ----
+\RequirePackage{subcaption, placeins}  % placeins: \FloatBarrier
+\captionsetup{labelfont=bf, skip=7\p@}
+\captionsetup[table]{position=top}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setlength{\@fptop}{\z@}   % float pages fill from the top
+\setlength{\@fpsep}{14\p@}
+
+% ---- title and abstract ----
+\renewcommand{\maketitle}{\par
+  \begingroup
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+    \thispagestyle{empty}%
+    \@maketitle
+    \@thanks
+  \endgroup
+  \setcounter{footnote}{0}%
+  \let\maketitle\relax
+  \let\thanks\relax}
+\renewcommand{\@maketitle}{%
+  \vbox{\hsize\textwidth \linewidth\hsize
+    \vskip 0.1in
+    \hrule height 4\p@ \vskip 0.25in \vskip -\parskip
+    \centering
+    {\LARGE\bfseries \@title\par}
+    \vskip 0.29in \vskip -\parskip \hrule height 1\p@ \vskip 0.09in
+    \begin{tabular}[t]{c}\bfseries\rule{\z@}{24\p@}\@author\end{tabular}%
+    \vskip 0.3in \@minus 0.1in}}
+\renewenvironment{abstract}
+  {\vskip 0.075in \centerline{\large\bfseries Abstract}\vspace{0.5ex}\begin{quote}}
+  {\par\end{quote}\vskip 1ex}
+
+% ---- citations, then the shared preamble ----
+\RequirePackage{natbib}
+\PassOptionsToPackage{pagebackref}{hyperref}
+\RequirePackage[paper]{eddy}
+\RequirePackage[textsize=tiny]{todonotes}
+
+% ---- differences from eddy.sty ----
+\definecolor{linkblue}{HTML}{0071BC}
+\hypersetup{colorlinks, linkcolor=linkblue, citecolor=linkblue, urlcolor=linkblue}
+\algrenewcommand\algorithmicindent{1em}
+\graphicspath{{figures/}}

@@ -1,10 +1,12 @@
 % notes template
 \documentclass[11pt]{article}
-\usepackage[margin=0.85in]{geometry}
-\geometry{letterpaper}
+\usepackage[letterpaper, margin=0.85in]{geometry}
+\usepackage{parskip}
+\usepackage{mathpazo}
 \usepackage{eddy}
 
 \begin{document}
+\pagenumbering{alph}
 \begin{titlepage}
     \vspace*{\fill}
     \begin{center}
@@ -14,7 +16,9 @@
     \end{center}
     \vspace*{\fill}
 \end{titlepage}
+\pagenumbering{roman}
 \tableofcontents
 \newpage
+\pagenumbering{arabic}
 
 \end{document}
