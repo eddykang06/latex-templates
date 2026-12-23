@@ -128,12 +128,9 @@
   \begingroup\@row{\entryskip}\textbf{#1}\hfill #2\par\endgroup
   \begingroup\small\itshape #3\hfill #4\par\endgroup}
 
-% \project{title}{tools}{url}; leave {url} empty for no link
+% \project{title}{tools}{dates}
 \newcommand{\project}[3]{%
-  \begingroup\small\@row{\entryskip}%
-    \textbf{#1} $|$ \emph{#2}%
-    \if\relax\detokenize{#3}\relax\else\hfill\href{#3}{\underline{GitHub}}\fi\par
-  \endgroup}
+  \begingroup\small\@row{\entryskip}\textbf{#1} $|$ \emph{#2}\hfill #3\par\endgroup}
 
 % \skill{label}{items}
 \newcommand{\skill}[2]{%
