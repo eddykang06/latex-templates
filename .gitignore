@@ -1,0 +1,18 @@
+# LaTeX build output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.pdf
+
+# projects made by new / new.ps1 inside the repo
+*.zip
+/out/

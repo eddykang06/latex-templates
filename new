@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# new
+# Makes a new LaTeX project from a template: copies templates/<template> and
+# everything in common/ into one flat folder, and zips it for Overleaf
+# (New Project > Upload Project) when `zip` is installed.
+#
+#   ./new notes cs2281-notes
+#   ./new research flowmaps-writeup ../../research
+set -euo pipefail
+
+ROOT=$(cd "$(dirname "$0")" && pwd)
+if [[ $# -lt 2 ]]; then
+  echo "usage: new <template> <name> [dir]   templates: $(ls "$ROOT/templates" | tr '\n' ' ')" >&2
+  exit 1
+fi
+template=$1 name=$2 dir=${3:-.}
+src=$ROOT/templates/$template
+dst=$dir/$name
+
+[[ -d $src ]] || { echo "no template '$template'. available: $(ls "$ROOT/templates" | tr '\n' ' ')" >&2; exit 1; }
+[[ -e $dst ]] && { echo "$dst already exists" >&2; exit 1; }
+
+mkdir -p "$dst"
+cp -R "$ROOT/common/." "$dst/"
+cp -R "$src/." "$dst/"
+echo "created $dst"
+
+if command -v zip >/dev/null; then
+  (cd "$dst" && zip -qr "../$name.zip" .)
+  echo "zipped  $dst.zip  (Overleaf: New Project > Upload Project)"
+fi
