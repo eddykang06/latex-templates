@@ -1,11 +1,17 @@
 # latex-templates
 
-Templates: `notes`, `research`, `problem-set`, `beamer`. Shared preamble in `common/eddy.sty`.
+Shared preamble in `common/eddy.sty`.
 
 `new.py`: copies a template into a new folder and zips it for Overleaf.
 
 ```sh
-python new.py notes my-notes path/to/dir
+python new.py <template> <name> [dir]
 ```
 
-Upload the zip to Overleaf (New Project > Upload Project).
+- `<template>`: `notes`, `research`, `problem-set` or `beamer`
+- `<name>`: your new project's folder name
+- `[dir]`: where to create it (optional; default: current folder)
+
+Example: `python new.py notes stat210-notes ~/classes`
+
+Upload `<name>.zip` to Overleaf (New Project > Upload Project).
