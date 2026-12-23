@@ -68,7 +68,7 @@
   % itemize; \ref gives (b), \cref gives "part (b)". Right after a theorem or
   % definition heading, the list starts on the next line.
   \newlist{parts}{enumerate}{1}
-  \setlist[parts]{label=(\alph*)}
+  \setlist[parts]{label=\textup{(\alph*)}}  % upright, also in italic theorems
   \AddToHook{env/parts/before}{\ifnum\@listdepth=0 \if@inlabel\leavevmode\fi\fi}
   \crefname{partsi}{part}{parts}
 }
