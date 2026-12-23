@@ -3,7 +3,7 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{eddy}
 
-% Option paper: theorems numbered per section, equations (1), (2), ...
+% Option paper: theorems numbered per section instead of per subsection.
 \newif\if@eddypaper
 \DeclareOption{paper}{\@eddypapertrue}
 \ProcessOptions\relax
@@ -17,7 +17,8 @@
 \hypersetup{hidelinks, hypertexnames=false}  % unique link targets
 \RequirePackage{algorithm, algpseudocode}
 
-% ---- theorems and equations: one counter each, reset every subsection ----
+% ---- theorems: one shared counter, reset every subsection ----
+% Equations are numbered (1), (2), ... throughout.
 % Beamer already defines theorem, lemma, corollary, definition and example,
 % uses \note for speaker notes, and breaks with cleveref.
 \@ifclassloaded{beamer}{%
@@ -26,16 +27,23 @@
   \newtheorem{remark}[theorem]{Remark}
   \theoremstyle{plain}
 }{%
-  \RequirePackage{thmtools}
   \RequirePackage[capitalise, noabbrev]{cleveref}  % \cref{thm:x} -> "Theorem 2.1.1"
   \if@eddypaper
-    \declaretheorem[numberwithin=section]{theorem}
+    \newtheorem{theorem}{Theorem}[section]
   \else
-    \declaretheorem[numberwithin=subsection]{theorem}
-    \numberwithin{equation}{subsection}
+    \newtheorem{theorem}{Theorem}[subsection]
   \fi
-  \declaretheorem[sibling=theorem]{lemma, corollary, proposition}
-  \declaretheorem[sibling=theorem, style=definition]{definition, example, remark, note, assumption}
+  \newtheorem{lemma}[theorem]{Lemma}
+  \newtheorem{corollary}[theorem]{Corollary}
+  \newtheorem{proposition}[theorem]{Proposition}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{Definition}
+  \newtheorem{example}[theorem]{Example}
+  \newtheorem{remark}[theorem]{Remark}
+  \newtheorem{note}[theorem]{Note}
+  \newtheorem{assumption}[theorem]{Assumption}
+  \crefname{assumption}{Assumption}{Assumptions}  % the only name cleveref lacks
+  \theoremstyle{plain}
 }
 
 % ---- sets and symbols ----
