@@ -33,6 +33,7 @@
   \theoremstyle{definition}
   \newtheorem{remark}[theorem]{Remark}
   \theoremstyle{plain}
+  \newenvironment{parts}{\begin{enumerate}[(a)]}{\end{enumerate}}
 }{%
   \RequirePackage[capitalise, noabbrev]{cleveref}  % \cref{thm:x} -> "Theorem 2.1.1"
   \if@eddypaper
@@ -63,6 +64,13 @@
      \begin{enumerate}[label=(#1\arabic*), labelindent=\eddy@bulletindent,
                        leftmargin=*, beginpenalty=10000]}
     {\end{enumerate}}
+  % \begin{parts} \item ... \end{parts} -> items (a), (b), ..., indented like
+  % itemize; \ref gives (b), \cref gives "part (b)". Right after a theorem or
+  % definition heading, the list starts on the next line.
+  \newlist{parts}{enumerate}{1}
+  \setlist[parts]{label=(\alph*)}
+  \AddToHook{env/parts/before}{\ifnum\@listdepth=0 \if@inlabel\leavevmode\fi\fi}
+  \crefname{partsi}{part}{parts}
 }
 
 % ---- sets and symbols ----
