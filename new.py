@@ -8,7 +8,7 @@ root = Path(__file__).parent
 if len(sys.argv) not in (3, 4):
     sys.exit(__doc__)
 src = root / "templates" / sys.argv[1]
-dst = Path(*sys.argv[3:], sys.argv[2])
+dst = Path(*sys.argv[3:], sys.argv[2]).expanduser()
 
 if not src.is_dir():
     names = ", ".join(sorted(p.name for p in (root / "templates").iterdir()))
