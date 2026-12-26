@@ -56,6 +56,8 @@
 \newlength{\itemtopskip}    \setlength{\itemtopskip}{1.5pt}  % extra space from entry header to first bullet
 \newlength{\bulletskip}     \setlength{\bulletskip}{1.5pt}   % extra space between bullets / lines
 
+\newlength{\namesep}        \setlength{\namesep}{16pt}       % name baseline to contact-line baseline
+
 \newlength{\sectionindent}  \setlength{\sectionindent}{0.15in} % body indent under headings (Jake)
 
 \setlist[itemize]{label=$\vcenter{\hbox{\tiny$\bullet$}}$, leftmargin=\dimexpr\sectionindent+2.2em\relax,
@@ -84,8 +86,9 @@
 \AtBeginDocument{%
   \begingroup
     \centering
-    {\Huge\bfseries\@name\par}%
+    {\huge\bfseries\@name\par}%
     {\small
+     \prevdepth=\dimexpr\prevdepth+\baselineskip-\namesep\relax % fixed gap below the name
      \@contactitem\@location{\@location}%
      \@contactitem\@email{\href{mailto:\@email}{\@email}}%
      \@contactitem\@phone{\@phone}%
