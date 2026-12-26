@@ -64,8 +64,9 @@
 
 %----------------------------------------------------------------------------------------
 %	HEADER: one field per line; leave any field out to drop it
-%   \name{Jane Doe}  \phone{555.555.5555}  \email{jane@example.com}
-%   \linkedin{janedoe}  \github{janedoe}  \website{janedoe.com}  \location{Boston, MA}
+%   \name{Jane Doe}  \location{Boston, MA}  \email{jane@example.com}  \phone{555.555.5555}
+%   \linkedin{janedoe}  \github{janedoe}  \website{janedoe.com}
+%   Printed in that order: where you are, how to reach you, where to see your work.
 %----------------------------------------------------------------------------------------
 
 \newcommand{\@field}[1]{\expandafter\newcommand\csname#1\endcsname[1]{%
@@ -85,12 +86,12 @@
     \centering
     {\Huge\bfseries\@name\par}%
     {\small
-     \@contactitem\@phone{\@phone}%
-     \@contactitem\@email{\href{mailto:\@email}{\underline{\@email}}}%
-     \@contactitem\@linkedin{\href{https://www.linkedin.com/in/\@linkedin}{\underline{linkedin.com/in/\@linkedin}}}%
-     \@contactitem\@github{\href{https://github.com/\@github}{\underline{github.com/\@github}}}%
-     \@contactitem\@website{\href{https://\@website}{\underline{\@website}}}%
      \@contactitem\@location{\@location}%
+     \@contactitem\@email{\href{mailto:\@email}{\@email}}%
+     \@contactitem\@phone{\@phone}%
+     \@contactitem\@linkedin{\href{https://www.linkedin.com/in/\@linkedin}{linkedin.com/in/\@linkedin}}%
+     \@contactitem\@github{\href{https://github.com/\@github}{github.com/\@github}}%
+     \@contactitem\@website{\href{https://\@website}{\@website}}%
      \par}%
   \endgroup}
 
