@@ -66,9 +66,9 @@
 
 %----------------------------------------------------------------------------------------
 %	HEADER: one field per line; leave any field out to drop it
-%   \name{Jane Doe}  \location{Boston, MA}  \email{jane@example.com}  \phone{555.555.5555}
-%   \linkedin{janedoe}  \github{janedoe}  \website{janedoe.com}
-%   Printed in that order: where you are, how to reach you, where to see your work.
+%   \name{Jane Doe}  \email{jane@example.com}  \phone{555.555.5555}
+%   \linkedin{janedoe}  \github{janedoe}  \website{janedoe.com}  \location{Boston, MA}
+%   Printed in that order: how to reach you, where to see your work, where you are.
 %----------------------------------------------------------------------------------------
 
 \newcommand{\@field}[1]{\expandafter\newcommand\csname#1\endcsname[1]{%
@@ -89,12 +89,12 @@
     {\huge\bfseries\@name\par}%
     {\small
      \prevdepth=\dimexpr\prevdepth+\baselineskip-\namesep\relax % fixed gap below the name
-     \@contactitem\@location{\@location}%
      \@contactitem\@email{\href{mailto:\@email}{\@email}}%
      \@contactitem\@phone{\@phone}%
      \@contactitem\@linkedin{\href{https://www.linkedin.com/in/\@linkedin}{linkedin.com/in/\@linkedin}}%
      \@contactitem\@github{\href{https://github.com/\@github}{github.com/\@github}}%
      \@contactitem\@website{\href{https://\@website}{\@website}}%
+     \@contactitem\@location{\@location}%
      \par}%
   \endgroup}
 
