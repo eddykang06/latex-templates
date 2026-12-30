@@ -10,7 +10,7 @@ python new.py <template> <name> [dir]
 
 - `<template>`: `notes`, `research`, `problem-set`, `beamer`, `resume` or `cv`
 - `<name>`: your new project's folder name
-- `[dir]`: where to create it (optional; default: current folder)
+- `[dir]`: where to create it (optional, default: current folder)
 
 Example: `python new.py notes stat210-notes ~/classes`
 
